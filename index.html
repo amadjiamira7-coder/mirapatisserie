@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amira Pâtisserie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #faf6f0;
+      --warm:    #f2e8d9;
+      --biscuit: #e0cdb4;
+      --caramel: #b8865c;
+      --mocha:   #6b4226;
+      --espresso:#2e1a0e;
+      --gold:    #c9974a;
+      --text:    #3a2412;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(250,246,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--biscuit);
+      animation: slideDown .7s ease both;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .logo { display: flex; align-items: center; gap: .9rem; }
+
+    .logo h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      letter-spacing: .12em;
+      color: var(--mocha);
+    }
+
+    nav { display: flex; gap: 2.4rem; }
+
+    nav a {
+      font-size: .72rem;
+      font-weight: 300;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--mocha);
+      position: relative;
+      transition: color .3s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .35s ease;
+    }
+
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+      gap: 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 60% 50%, rgba(201,151,74,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: .65rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 1.4rem;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--espresso);
+      animation: fadeUp .8s .45s ease both;
+    }
+
+    .hero h2 em { font-style: italic; color: var(--caramel); }
+
+    .hero-sub {
+      font-size: .98rem;
+      font-weight: 200;
+      letter-spacing: .06em;
+      color: var(--mocha);
+      margin-top: 1.2rem;
+      animation: fadeUp .8s .6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2.8rem;
+      padding: .85rem 2.6rem;
+      font-size: .73rem;
+      font-weight: 300;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--cream);
+      background: var(--mocha);
+      border: 1px solid var(--mocha);
+      transition: background .35s, color .35s;
+      animation: fadeUp .8s .75s ease both;
+    }
+
+    .btn:hover { background: transparent; color: var(--mocha); }
+
+    /* Hero mosaic */
+    .hero-mosaic {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: .8rem;
+      height: 520px;
+      animation: fadeUp .9s .5s ease both;
+    }
+
+    .hero-mosaic img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.96) saturate(.93);
+    }
+
+    .hero-mosaic img:first-child { grid-row: span 2; }
+
+    /* ── SECTION SHARED ── */
+    .section-tag {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: .9rem;
+    }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--espresso);
+    }
+
+    /* ── COLLECTION ── */
+    .collection { padding: 7rem 4rem; background: var(--warm); }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid-5 .card:nth-child(4) { grid-column: 1; }
+    .grid-5 .card:nth-child(5) { grid-column: 2 / 4; }
+    .grid-5 .card:nth-child(5) .card-img-wrap { aspect-ratio: 16/7; }
+
+    .card {
+      overflow: hidden;
+      background: var(--cream);
+      cursor: pointer;
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(46,26,14,.12);
+    }
+
+    .card-img-wrap { overflow: hidden; aspect-ratio: 3/4; }
+
+    .card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+      filter: saturate(.92) brightness(.97);
+    }
+
+    .card:hover img { transform: scale(1.06); }
+
+    .card-body {
+      padding: 1.1rem 1.2rem 1.4rem;
+      border: 1px solid var(--biscuit);
+      border-top: none;
+    }
+
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+      color: var(--espresso);
+    }
+
+    .card-body p {
+      font-size: .72rem;
+      font-weight: 300;
+      letter-spacing: .1em;
+      color: var(--caramel);
+      margin-top: .3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-wrap {
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .about-visual { position: relative; }
+
+    .about-frame { width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+
+    .about-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(.9);
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 110px; height: 110px;
+      background: var(--mocha);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.3;
+      padding: 1rem;
+      animation: rotateBadge 12s linear infinite;
+    }
+
+    @keyframes rotateBadge { to { transform: rotate(360deg); } }
+
+    .about-text .section-header { text-align: left; }
+
+    .about-text p {
+      font-size: .95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--mocha);
+      margin-top: 1.5rem;
+    }
+
+    .about-line {
+      display: block;
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin-top: 2rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 7rem 4rem;
+      background: var(--espresso);
+      color: var(--cream);
+      text-align: center;
+    }
+
+    .contact .section-tag { color: var(--gold); }
+
+    .contact h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 3.5rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      flex: 1 1 180px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      transition: border-color .3s, background .3s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--gold);
+      background: rgba(201,151,74,.08);
+    }
+
+    .ci-label {
+      font-size: .62rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .7rem;
+    }
+
+    .ci-value {
+      font-size: .95rem;
+      font-weight: 200;
+      color: rgba(250,246,240,.85);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem;
+      background: var(--espresso);
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: .68rem;
+      letter-spacing: .15em;
+      color: rgba(250,246,240,.4);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(250,246,240,.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-mosaic { height: 320px; }
+      .grid-5 { grid-template-columns: 1fr 1fr; }
+      .grid-5 .card:nth-child(4),
+      .grid-5 .card:nth-child(5) { grid-column: auto; }
+      .grid-5 .card:nth-child(5) .card-img-wrap { aspect-ratio: 3/4; }
+      .about-wrap { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      .about-visual { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 1rem 1.5rem; }
+      nav { gap: 1.2rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero-mosaic { height: 260px; }
+      .collection { padding: 5rem 1.5rem; }
+      .grid-5 { grid-template-columns: 1fr; }
+      .contact { padding: 5rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: .6rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 100 100">
+      <path d="M20 60 Q50 10 80 60 Z" fill="#6b4226"/>
+      <rect x="25" y="60" width="50" height="20" rx="8" fill="#c9974a"/>
+      <circle cx="50" cy="40" r="6" fill="#faf6f0"/>
+    </svg>
+    <h1>Amira Pâtisserie</h1>
+  </div>
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#collection">Collection</a>
+    <a href="#about">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-text">
+    <span class="hero-tag">Artisanat &amp; Passion — Algérie</span>
+    <h2>Amira<br><em>Pâtisserie</em></h2>
+    <p class="hero-sub">Pâtisserie artisanale faite avec amour et passion</p>
+    <a href="#collection" class="btn">Découvrir nos créations</a>
+  </div>
+
+  <div class="hero-mosaic">
+    <img src="cake2.jpg" alt="Collection prestige blanc et rouge">
+    <img src="cake3.jpg" alt="Gâteaux orientaux fleurs violettes">
+    <img src="cake4.jpg" alt="Boîte cadeaux assortie">
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-header">
+    <span class="section-tag">Nos Créations</span>
+    <h2>Une sélection gourmande</h2>
+  </div>
+
+  <div class="grid-5">
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="cake1.jpg" alt="Gâteaux d'anniversaire">
+      </div>
+      <div class="card-body">
+        <h3>Gâteaux de Fête</h3>
+        <p>Bundt cake &amp; création sur mesure</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="cake2.jpg" alt="Collection prestige blanc et rouge">
+      </div>
+      <div class="card-body">
+        <h3>Collection Prestige</h3>
+        <p>Blanc, rouge &amp; feuilles d'or</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="cake5.jpg" alt="Mini bundts chocolat pistache">
+      </div>
+      <div class="card-body">
+        <h3>Mini Bundts</h3>
+        <p>Chocolat, pistache &amp; noisette</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="cake3.jpg" alt="Gâteaux orientaux fleurs violettes">
+      </div>
+      <div class="card-body">
+        <h3>Gâteaux Orientaux</h3>
+        <p>Fleurs &amp; détails en or</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="cake4.jpg" alt="Boîte cadeaux assortie">
+      </div>
+      <div class="card-body">
+        <h3>Boîtes Cadeaux</h3>
+        <p>Assortiments raffinés pour toutes occasions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-visual">
+      <div class="about-frame">
+        <img src="cake2.jpg" alt="Créations Amira Pâtisserie">
+      </div>
+      <div class="about-badge">Fait<br>avec<br>amour</div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-header">
+        <span class="section-tag">À propos</span>
+        <h2>L'art de la pâtisserie artisanale</h2>
+      </div>
+      <p>
+        Amira Pâtisserie est une pâtisserie artisanale spécialisée dans les desserts faits maison.
+        Nous utilisons des ingrédients frais, de qualité supérieure et beaucoup d'amour dans chaque création.
+        Notre objectif est de vous offrir une expérience gourmande unique, mêlant savoir-faire traditionnel
+        et créativité moderne.
+      </p>
+      <span class="about-line"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="section-tag">Nous contacter</span>
+  <h2>Restons en contact</h2>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <span class="ci-label">Nom</span>
+      <span class="ci-value">Amira Amaji</span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Téléphone</span>
+      <span class="ci-value">0678 54 20 63</span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Email</span>
+      <span class="ci-value">amira.patisserie@email.com</span>
+    </div>
+    <div class="contact-item">
+      <span class="ci-label">Localisation</span>
+      <span class="ci-value">Algérie</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Amira Pâtisserie — Tous droits réservés</p>
+  <span class="footer-logo">Amira</span>
+</footer>
+
+</body>
+</html>
